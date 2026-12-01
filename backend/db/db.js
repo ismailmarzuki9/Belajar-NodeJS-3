@@ -1,5 +1,5 @@
 import { DatabaseSync } from "node:sqlite";
-const db = new DatabaseSync('catuangku.db');
+const db = new DatabaseSync('catuangku2.db');
 
 // console.log('data berhasil di buka',db);
 // db.pragma('foreign_keys = ON'); // untuk mengaktifkan pemeriksaan foreign_keys
@@ -10,7 +10,7 @@ db.exec(`
                 CREATE TABLE  IF NOT EXISTS users  (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 uuid TEXT UNIQUE NOT NULL,
-                nama_user TEXT NOT NULL,
+                nama_user TEXT UNIQUE NOT NULL,
                 password TEXT NOT NULL,
                 role TEXT DEFAULT 'User',
                 created_at TEXT DEFAULT CURRENT_TIMESTAMP,
@@ -139,7 +139,20 @@ db.exec(`
 // console.log('Transaksi berhasil dimasukkan:', resultTrx.changes);
 
 // SELECT USERS
-const selectUser = db.prepare('SELECT * FROM users');
+const selectUser = db.prepare('SELECT * FROM users WHERE nama_user = ?');
+const insertUser = db.prepare(`INSERT INTO users (
+                                                uuid,
+                                                nama_user,
+                                                role,
+                                                updated_at
+                                                )
+                                                VALUES(
+                                                @uuid,
+                                                @nama_user,
+                                                @role,
+                                                @updated_at
+                                                )
+                                                `);
 // console.log('Data users:', selectUser.all());
 
 // SELECT TRANSAKSI
@@ -186,4 +199,12 @@ db.prepare('SELECT 1 AS tes').get();
 
 // export default{ db, selectTrx }; // Kalau ingin mengekspor object database,
 // export { db, selectTrx, statementTrx_Post, selectTrx_uuid}; // cara ini tanpa default karena import satu satu ex :import { db, selectTrx, statementTrx_Post, selectTrx_uuid } from '../db/db.js';
-export default{ db, selectTrx, statementTrx_Post, selectTrx_uuid, updateTrx_uuid, deleteTrx};
+export default{ db, 
+                selectTrx, 
+                statementTrx_Post, 
+                selectTrx_uuid, 
+                updateTrx_uuid, 
+                deleteTrx,
+                insertUser,
+                selectUser
+            };

@@ -173,7 +173,7 @@ const editTransaksi= async (data)=>{
         if (!putData.ok) {
             const errorBody = await putData.json()
             console.log(errorBody);
-            throw new Error ( `Gagal update dengan status ${putData.status} dengan pesan ${errorBody.message}`)
+            throw new Error ( `Gagal update dengan code ${putData.status} dengan pesan ${errorBody.message}`)
         }
         inputTrx.reset();
         // document.querySelector("#uuid").value =''
