@@ -9,7 +9,7 @@ router.get('/api/register/', (req, res)=>{
     
 })
 
-router.post('/api/register/', (req, res)=>{
+router.post('/api/register/', async (req, res)=>{
     try {
         var Datapost = {
             nama_user : req.body.nama_user,
@@ -17,14 +17,14 @@ router.post('/api/register/', (req, res)=>{
         }        
         const nama = valid(Datapost.nama_user);
         console.log("nama terverifikasi : ",nama);
-        const pass = valid_hash.HashPassword(Datapost.pass);
+        const pass =await valid_hash.HashPassword(Datapost.pass);
         Datapost ={
             nama,
             pass
         }
-        console.log("Data yang do save : ",Datapost);
+        console.log("Data yang di save : ",Datapost);
         const save = database.insertUser.run(Datapost);
-        console.log(save);
+        console.log('cek save',save);
         if(!save){
             // masih binggung
         }

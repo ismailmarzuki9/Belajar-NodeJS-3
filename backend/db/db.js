@@ -144,12 +144,14 @@ const insertUser = db.prepare(`INSERT INTO users (
                                                 uuid,
                                                 nama_user,
                                                 role,
+                                                password,
                                                 updated_at
                                                 )
                                                 VALUES(
                                                 @uuid,
                                                 @nama_user,
                                                 @role,
+                                                @password,
                                                 @updated_at
                                                 )
                                                 `);
