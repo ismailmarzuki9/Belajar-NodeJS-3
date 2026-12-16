@@ -13,16 +13,26 @@ router.post('/api/register/', async (req, res)=>{
     try {
         var Datapost = {
             nama_user : req.body.nama_user,
-            pass : req.body.pass
+            role : req.body.role,
+            pass : req.body.password
         }        
         const nama = valid(Datapost.nama_user);
         console.log("nama terverifikasi : ",nama);
-        const pass =await valid_hash.HashPassword(Datapost.pass);
+        // console.log("pasword yang di dapat : ",Datapost.pass);
+        const pass = await valid_hash.HashPassword(Datapost.pass);
+        // console.log("hasil hash password ", pass);
+        
+        const uuid = crypto.randomUUID()
+            console.log('uuid yg di dapat :: ',uuid);
+                     
         Datapost ={
-            nama,
-            pass
+            uuid : uuid,
+            nama_user : nama,
+            role : Datapost.role,
+            password : pass,
+            updated_at: new Date().toISOString()
         }
-        console.log("Data yang di save : ",Datapost);
+        console.log("Data yang di save : ", Datapost);
         const save = database.insertUser.run(Datapost);
         console.log('cek save',save);
         if(!save){
@@ -52,15 +62,14 @@ function valid(nama_user){
             }
             return nama_user
         }
-function cek_exsisNamaUser(nama_user) {
-    const cek = database.selectUser.run(nama_user);
+function cek_exsisNamaUser (nama_user){
+    const cek = database.selectUser.get(nama_user.trim());
     console.log("hasil cek exsis nama user ", cek);
-    if (cek.changes===0) {
-        return nama_user
-    } else {
-        console.log( " nama user sudah ada");
+    if (cek) {
+        return false
     }
-    
+    return true
 }
+
 
 export default router;
