@@ -127,6 +127,7 @@ route.post('/api/transaksi/',(req, res)=>{
 //=====================Put=====================
 route.put('/api/transaksi/:uuid', (req,res)=>{
     try {
+        console.log("PUT masuk")
         const { error, data } = validasiDataTrx(req.body);
         if (error) {
             return res.status(400).json({ status: "Bad Request", code: 400, message:error})
@@ -147,7 +148,7 @@ route.put('/api/transaksi/:uuid', (req,res)=>{
                 data: ada
             });
         }
-
+        console.log("PUT selesai")
         res.status(200).json({
             status : "succes",
             code : 200,
