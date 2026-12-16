@@ -3,6 +3,7 @@ import 'dotenv/config';
 import cors from 'cors';
 import route_api_notes from './route/route_api_notes.js';
 import transaksi_routes from './route/transaksi_routes.js';
+import register_routes from './route/auth_routes.js';
 
 const app = express();
 const port = process.env.PORT || 3000
@@ -17,6 +18,7 @@ app.use(express.urlencoded({ extended: true }));
 
 app.use('/',route_api_notes);
 app.use('/',transaksi_routes);
+app.use('/',register_routes);
 
 //========================DB=================================================
 // import {db} from './db/db.js';

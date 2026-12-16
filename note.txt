@@ -47,3 +47,12 @@ cara export dan inport di ES6Module
     cara menggunakan :
         database.db;
         database.selectTrx.all();
+
+
+better-sqlite3                                  node:sqlite
+import Database from 'better-sqlite3'       import { DatabaseSync } from 'node:sqlite'
+new Database('file.db')                     new DatabaseSync('file.db')
+db.pragma('foreign_keys = ON')              db.exec('PRAGMA foreign_keys = ON')
+db.exec, db.prepare                         sama
+.run(), .get(), .all()                      sama
+db.open                                     db.isOpen (jika versi Anda mendukung), atau uji dengan query
