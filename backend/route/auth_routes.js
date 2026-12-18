@@ -27,12 +27,14 @@ router.post('/api/register/', async (req, res)=>{
                      
         Datapost ={
             uuid : uuid,
-            nama_user : nama,
+            nama_user : nama.trim(),
             role : Datapost.role,
             password : pass,
-            updated_at: new Date().toISOString()
+            // created_at : new Date().toISOString(),
+            // updated_at: new Date().toISOString()
         }
         console.log("Data yang di save : ", Datapost);
+        
         const save = database.insertUser.run(Datapost);
         console.log('cek save',save);
         if(!save){
@@ -45,6 +47,7 @@ router.post('/api/register/', async (req, res)=>{
         });
         
     } catch (err) {
+        console.error('ERROR REGISTER:', err);
         res.status(500).json({
             status : "Internal server error",
             code : 500,
@@ -58,7 +61,9 @@ function valid(nama_user){
             if (panjang > 8) {
                 cek_exsisNamaUser(nama_user)
             }else{
-                console.log(" Nama user harus lebih dari 8 ");
+                // console.log(" Nama user harus lebih dari 8 ");
+                return res.status(400).json({ status: "Bad Request", code: 400, message: "nama_user minimal 8 karakter" });
+        
             }
             return nama_user
         }
