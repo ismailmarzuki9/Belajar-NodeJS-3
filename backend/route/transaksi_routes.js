@@ -1,14 +1,14 @@
 import express, { json } from 'express';
 // import { db, selectTrx, statementTrx_Post, selectTrx_uuid } from '../db/db.js'; // karena terlalu banyak kita jadikan satu object
 import database from '../db/db.js'; // karena terlalu banyak kita jadikan satu object
-
+import authMiddleware from '../middleware/authMiddleware.js';
 
 const route = express.Router();
 
 console.log(database.db);
 
 // ============================================ GetAll
-route.get('/api/transaksi/', (req,res)=>{
+route.get('/api/transaksi/', authMiddleware, (req, res) =>{
     try {
         const getData = database.selectTrx.all();
         // console.log(getData);
@@ -33,7 +33,7 @@ route.get('/api/transaksi/', (req,res)=>{
 });
 
 // ============================================ Get_UUID
-route.get('/api/transaksi/:uuid', (req,res)=>{
+route.get('/api/transaksi/:uuid', authMiddleware, (req,res)=>{
     try {
         // 1. ambil uuid dari url pakai params
         const Get_uuid = req.params.uuid;
@@ -93,7 +93,7 @@ route.get('/api/transaksi/:uuid', (req,res)=>{
 // ===========E_Validasi data Post dan Put
 
 // ============================================ Post
-route.post('/api/transaksi/',(req, res)=>{
+route.post('/api/transaksi/', authMiddleware, (req, res)=>{
     try {
         const {error, data} = validasiDataTrx(req.body);
         if (error) {
@@ -102,7 +102,8 @@ route.post('/api/transaksi/',(req, res)=>{
         
         const Datapost = {
             uuid : crypto.randomUUID(),
-            user_uuid : req.body?.user_uuid ?? null,
+            // user_uuid : req.body?.user_uuid ?? null,
+            user_uuid : req.user_uuid,
             ...data
         }
         database.statementTrx_Post.run(Datapost);
@@ -125,7 +126,7 @@ route.post('/api/transaksi/',(req, res)=>{
 
 
 //=====================Put=====================
-route.put('/api/transaksi/:uuid', (req,res)=>{
+route.put('/api/transaksi/:uuid', authMiddleware, (req,res)=>{
     try {
         console.log("PUT masuk")
         const { error, data } = validasiDataTrx(req.body);
@@ -166,7 +167,7 @@ route.put('/api/transaksi/:uuid', (req,res)=>{
 })
 
 // ==================Delete====================
-route.delete('/api/transaksi/:uuid', (req, res)=>{
+route.delete('/api/transaksi/:uuid', authMiddleware, (req, res)=>{
     try {
         const get_uuid = req.params.uuid;
         console.log(get_uuid);
