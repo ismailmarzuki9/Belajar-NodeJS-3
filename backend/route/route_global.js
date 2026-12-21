@@ -14,8 +14,8 @@ router.post('/api/login/', auth_controller.postLogin);
 
 // transaksi roter
 route.get('/api/transaksi/', authMiddleware.transaksi_controller.getTransaksi)
-route.get('/api/transaksi/:uuid_transaksi', authMiddleware,)
-route.post('/api/transaksi/',authMiddleware, )
+route.get('/api/transaksi/:uuid_transaksi', authMiddleware, transaksi_controller.getTransaksi_uuid)
+route.post('/api/transaksi/',authMiddleware, transaksi_controller.postTransaksi )
 route.put('/api/transaksi/:uuid_trx', authMiddleware,)
 route.delete('/api/transaksi/:uuid_trx', authMiddleware,)
 

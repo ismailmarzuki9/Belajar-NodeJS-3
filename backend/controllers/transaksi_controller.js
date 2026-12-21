@@ -42,17 +42,36 @@ export const getTransaksi_uuid = async (req, res, next) =>{
 
 export const postTransaksi = async (req, res, next) =>{
     try {
-        
+        const data_body = req.body;
+        const dataUser_uuid = req.user.uuid ; // karena ini dari head bukan dari body namun di gunkan untuk simpan data
+        const result = await serviceTransaksi.postTransaksi({
+            data_body, 
+            dataUser_uuid  // bentuk ringkas karena nama variabel sama
+        })
+
+        return res.status(201).json({
+            status: 'success',
+            code: 201,
+            data: result
+        })
     } catch (error) {
-        
+        next(error)
     }
 }
 
 export const putTransaksi_uuidTrx = async (req, res, next) =>{
     try {
-        
+        const data_body = req.body;
+        const dataUser_uuid = req.user.uuid;
+        const uuid_Params = req.params.uuid_trx;
+        const result = await serviceTransaksi.putTransaksi_uuidTrx({
+            data_body,
+            dataUser_uuid,
+            uuid_Params
+        })
+
     } catch (error) {
-        
+        next(error)
     }
 }
 
