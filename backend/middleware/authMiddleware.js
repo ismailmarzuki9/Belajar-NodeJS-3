@@ -78,7 +78,8 @@ const authMiddleware = (req, res, next) => {
         // Contoh:
         // req.user.uuid
         // req.user.role
-        //
+        console.log("uuid user dari auth ::>", req.user.uuid);
+        
         // Informasi ini bisa digunakan controller berikutnya.
 
         next();

@@ -2,16 +2,17 @@ import express, { json } from 'express';
 // import { db, selectTrx, statementTrx_Post, selectTrx_uuid } from '../db/db.js'; // karena terlalu banyak kita jadikan satu object
 import database from '../db/db.js'; // karena terlalu banyak kita jadikan satu object
 import authMiddleware from '../middleware/authMiddleware.js';
+import AppError from '../utils/AppError.js';
 
 const route = express.Router();
 
 console.log(database.db);
 
 // ============================================ GetAll
-route.get('/api/transaksi/', authMiddleware, (req, res) =>{
+route.get('/api/transaksi/', authMiddleware, (req, res, next) =>{
     try {
-        const getData = database.selectTrx.all();
-        // console.log(getData);
+        const getData = database.selectTrx.all(req.user.uuid);
+        console.log(getData);
         // const data = JSON.stringify(getData);
         if (!getData) {
             
@@ -23,22 +24,24 @@ route.get('/api/transaksi/', authMiddleware, (req, res) =>{
         })
 
     } catch (error) {
-        res.status(500).json({
-            status : "Internal server error",
-            code : 500,
-            message : "Data tidak di temukan A"
-        })
+        // res.status(500).json({
+        //     status : "Internal server error",
+        //     code : 500,
+        //     message : "Data tidak di temukan get1"
+        // })
+        next(error)
     }
     
 });
 
 // ============================================ Get_UUID
-route.get('/api/transaksi/:uuid', authMiddleware, (req,res)=>{
+route.get('/api/transaksi/:uuid_transaksi', authMiddleware, (req,res)=>{
     try {
         // 1. ambil uuid dari url pakai params
-        const Get_uuid = req.params.uuid;
-        // console.log(Get_uuid);
-        const getData = database.selectTrx_uuid.get(Get_uuid);
+        const Get_uuid_transaksi = req.params.uuid_transaksi;
+        console.log('UUid transaksi : ',Get_uuid_transaksi);
+        // const getData = database.selectTrx_uuid.get(Get_uuid_user);
+        const getData = database.selectTrx_uuid.get(Get_uuid_transaksi, req.user.uuid); // req.user.uuid ini dari header atau di postman tab header yang pakai beare tokent user
         // console.log('get transaksi berdasarkan uuid',getData);
         // const data = JSON.stringify(getData);
         if (!getData) {
@@ -58,7 +61,8 @@ route.get('/api/transaksi/:uuid', authMiddleware, (req,res)=>{
         res.status(500).json({
             status : "Internal server error",
             code : 500,
-            message : message.error
+            // message : message.error
+            message : "Terjadi kesalahan pada server"
         })
     }
     
@@ -103,7 +107,7 @@ route.post('/api/transaksi/', authMiddleware, (req, res)=>{
         const Datapost = {
             uuid : crypto.randomUUID(),
             // user_uuid : req.body?.user_uuid ?? null,
-            user_uuid : req.user_uuid,
+            user_uuid : req.user.uuid,
             ...data
         }
         database.statementTrx_Post.run(Datapost);
@@ -126,7 +130,7 @@ route.post('/api/transaksi/', authMiddleware, (req, res)=>{
 
 
 //=====================Put=====================
-route.put('/api/transaksi/:uuid', authMiddleware, (req,res)=>{
+route.put('/api/transaksi/:uuid_trx', authMiddleware, (req,res)=>{
     try {
         console.log("PUT masuk")
         const { error, data } = validasiDataTrx(req.body);
@@ -134,12 +138,16 @@ route.put('/api/transaksi/:uuid', authMiddleware, (req,res)=>{
             return res.status(400).json({ status: "Bad Request", code: 400, message:error})
         }
 
-        const dataPut ={ uuid : req.params.uuid, ...data}
+        const dataPut ={ 
+                        uuid : req.params.uuid_trx, 
+                        user_uuid: req.user.uuid, 
+                        ...data
+                    }
         const hasil = database.updateTrx_uuid.run(dataPut);
         console.log("hasil update", hasil);
         
         if (hasil.changes === 0) {
-            const ada = database.selectTrx_uuid.get(req.params.uuid);
+            const ada = database.selectTrx_uuid.get(req.params.uuid, req.user.uuid);
             if (!ada) {
                 return res.status(404).json({ status: "Not Found", code: 404, message: "Data tidak ada" });
             }
@@ -167,12 +175,12 @@ route.put('/api/transaksi/:uuid', authMiddleware, (req,res)=>{
 })
 
 // ==================Delete====================
-route.delete('/api/transaksi/:uuid', authMiddleware, (req, res)=>{
+route.delete('/api/transaksi/:uuid_trx', authMiddleware, (req, res)=>{
     try {
-        const get_uuid = req.params.uuid;
-        console.log(get_uuid);
+        const get_uuid_trx = req.params.uuid_trx;
+        console.log(get_uuid_trx);
         
-        const deleteTrx = database.deleteTrx.run(get_uuid);
+        const deleteTrx = database.deleteTrx.run(get_uuid_trx, req.user.uuid);
         if (deleteTrx.changes === 0) {
             return res.status(404).json({
                 status : "Not Found",
@@ -187,7 +195,9 @@ route.delete('/api/transaksi/:uuid', authMiddleware, (req, res)=>{
         return res.status(500).json({
                 status : "Bad request",
                 code : 500,
-                message : message.error
+                // message : message.error
+                message : "Terjadi kesalahan pada server"
+                
             })
     }
     

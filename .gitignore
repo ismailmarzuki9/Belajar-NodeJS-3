@@ -1,5 +1,14 @@
 # Mengabaikan folder node_modules di backend dan frontend
 backend/node_modules/
 catuangku.db
+catuangku2.db
 *.db
 frontend/CatUangKu/node_modules
+backend/.env
+backend/catuangku.db
+backend/catuangku2.db
+backend/catuangku.sqlite
+
+backend/db/catuangku.db
+backend/db/catuangku2.db
+backend/db/catuangku.sqlite
