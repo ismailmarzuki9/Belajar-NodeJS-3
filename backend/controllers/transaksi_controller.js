@@ -1,13 +1,14 @@
 import db from '../db/db.js'; // karena terlalu banyak kita jadikan satu object
 import authMiddleware from '../middleware/authMiddleware.js';
-import AppError from '../utils/AppError.js';
 import serviceTransaksi from '../services/transaksi/serviceTransaksi.js';
 
 export const getTransaksi = async (req, res, next) =>{
     try {
         const result = await serviceTransaksi.selectAll_Trx({
-            user_uuid : req.body.user_uuid
+            user_uuid : req.user.uuid
         })
+        console.log('res', result);
+        
         return res.status(200).json({
             status : "succes",
             code : 200,
@@ -70,15 +71,31 @@ export const putTransaksi_uuidTrx = async (req, res, next) =>{
             uuid_Params
         })
 
+        return res.status(200).json({
+            status: 'success',
+            code: 201,
+            data: result
+        })
+
     } catch (error) {
+        console.error('ERROR INSERT:', error);
         next(error)
     }
 }
 
 export const deleteTransaksi_uuid = async (req, res, next) =>{
     try {
+        const uuid_Params = req.params.uuid_trx;
+        const dataUser_uuid = req.user.uuid;
+        const result = await serviceTransaksi.deleteTransaksi_uuid(uuid_Params, dataUser_uuid);
+
+        return res.status(200).json({
+            status: 'success',
+            code: 201,
+            data: result
+        })
         
     } catch (error) {
-        
+        next(error)
     }
 }

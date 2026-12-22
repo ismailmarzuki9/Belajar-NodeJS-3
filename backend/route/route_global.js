@@ -13,10 +13,10 @@ router.post('/api/register/', authMiddleware, auth_controller.postReqister);
 router.post('/api/login/', auth_controller.postLogin);
 
 // transaksi roter
-route.get('/api/transaksi/', authMiddleware.transaksi_controller.getTransaksi)
-route.get('/api/transaksi/:uuid_transaksi', authMiddleware, transaksi_controller.getTransaksi_uuid)
-route.post('/api/transaksi/',authMiddleware, transaksi_controller.postTransaksi )
-route.put('/api/transaksi/:uuid_trx', authMiddleware,)
-route.delete('/api/transaksi/:uuid_trx', authMiddleware,)
+router.get('/api/transaksi/', authMiddleware, transaksi_controller.getTransaksi)
+router.get('/api/transaksi/:uuid_transaksi', authMiddleware, transaksi_controller.getTransaksi_uuid)
+router.post('/api/transaksi/',authMiddleware, transaksi_controller.postTransaksi )
+router.put('/api/transaksi/:uuid_trx', authMiddleware, transaksi_controller.putTransaksi_uuidTrx)
+router.delete('/api/transaksi/:uuid_trx', authMiddleware, transaksi_controller.deleteTransaksi_uuid)
 
 export default router;

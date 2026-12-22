@@ -158,7 +158,7 @@ const insertUser = db.prepare(`INSERT INTO users (
 // console.log('Data users:', selectUser.all());
 
 // SELECT TRANSAKSI
-const selectTrx = db.prepare('SELECT * FROM transaksi WHERE uuid = ?');
+const selectTrx = db.prepare('SELECT * FROM transaksi WHERE user_uuid = ?');
 const deleteTrx = db.prepare('DELETE FROM transaksi WHERE uuid = ? AND user_uuid = ?');
 const selectTrx_uuid = db.prepare(`SELECT * FROM transaksi WHERE uuid = ? AND user_uuid = ?`);
 const updateTrx_uuid = db.prepare(`UPDATE transaksi

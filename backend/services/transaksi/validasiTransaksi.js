@@ -1,5 +1,5 @@
 // ===========S_Validasi data Post dan Put
-    const validasiDataTrx = (body) =>{
+export const validasiDataTrx = (body) =>{
         var nama_transaksi = body?.nama_transaksi;
 
         if (typeof nama_transaksi !== "string" || nama_transaksi.trim() === "") {
@@ -24,4 +24,6 @@
             data : {nama_transaksi: nama_transaksi.trim(), type, nominal, keterangan}
         }
     }
+
+// export default validasiDataTrx;
 // ===========E_Validasi data Post dan Put
