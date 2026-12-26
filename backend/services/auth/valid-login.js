@@ -4,7 +4,7 @@ const JWT_SECRET = process.env.JWT_SECRET;
 
 const cekString = (nama_user, password) =>{
     try{
-        console.log("nama", nama_user);
+        console.log("nama", nama_user, password);
         
         if ( typeof nama_user !== 'string' || typeof password !== 'string') {
             return {

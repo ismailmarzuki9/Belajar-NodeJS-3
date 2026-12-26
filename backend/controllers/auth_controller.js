@@ -1,7 +1,7 @@
 import * as userService from '../services/users/userService.js'
 
 export const showReqister = (req, res) => {
-     console.log("aaa");
+     
     }
 
 export const postReqister = async (req, res, next) => {

@@ -7,7 +7,7 @@ export const getTransaksi = async (req, res, next) =>{
         const result = await serviceTransaksi.selectAll_Trx({
             user_uuid : req.user.uuid
         })
-        console.log('res', result);
+        // console.log('res', result);
         
         return res.status(200).json({
             status : "succes",
@@ -31,7 +31,7 @@ export const getTransaksi_uuid = async (req, res, next) =>{
     })
     return res.status(201).json({
             status: 'success',
-            code: 201,
+            code: 200,
             data: result
         });
         
@@ -50,9 +50,9 @@ export const postTransaksi = async (req, res, next) =>{
             dataUser_uuid  // bentuk ringkas karena nama variabel sama
         })
 
-        return res.status(201).json({
+        return res.status(200).json({
             status: 'success',
-            code: 201,
+            code: 200,
             data: result
         })
     } catch (error) {
@@ -65,6 +65,10 @@ export const putTransaksi_uuidTrx = async (req, res, next) =>{
         const data_body = req.body;
         const dataUser_uuid = req.user.uuid;
         const uuid_Params = req.params.uuid_trx;
+        console.log('di cotroller put data :',data_body);
+        console.log('di cotroller put data :',dataUser_uuid);
+        console.log('di cotroller put data :', uuid_Params);
+        
         const result = await serviceTransaksi.putTransaksi_uuidTrx({
             data_body,
             dataUser_uuid,
@@ -73,7 +77,7 @@ export const putTransaksi_uuidTrx = async (req, res, next) =>{
 
         return res.status(200).json({
             status: 'success',
-            code: 201,
+            code: 200,
             data: result
         })
 
@@ -89,9 +93,9 @@ export const deleteTransaksi_uuid = async (req, res, next) =>{
         const dataUser_uuid = req.user.uuid;
         const result = await serviceTransaksi.deleteTransaksi_uuid(uuid_Params, dataUser_uuid);
 
-        return res.status(200).json({
+        return res.status(204).json({
             status: 'success',
-            code: 201,
+            code: 204,
             data: result
         })
         

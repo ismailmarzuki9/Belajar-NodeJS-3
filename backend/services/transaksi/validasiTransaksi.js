@@ -1,17 +1,18 @@
 // ===========S_Validasi data Post dan Put
 export const validasiDataTrx = (body) =>{
-        var nama_transaksi = body?.nama_transaksi;
-
-        if (typeof nama_transaksi !== "string" || nama_transaksi.trim() === "") {
+        var nama_transaksi = body.data_body.nama_transaksi;
+        // console.log('nama trx d validasi ', nama_transaksi);
+        
+        if (typeof nama_transaksi !== 'string' || nama_transaksi.trim() === "") {
             return { error : " nama_transaksi wajib berupa teks tidak kosong"}
         }
 
-        const type = body?.type;
+        const type = body?.data_body.type;
         if (type !== 'debit' && type !== 'kredit') {
             return { error : " type harus 'debit' atau 'kredit' "}
         }
 
-        const nominal = body?.nominal; 
+        const nominal = body?.data_body.nominal; 
         // console.log(Number.isInteger(nominal)); // memeriksa apakah suatu nilai merupakan bilangan bulat (integer)
         if(!Number.isInteger(nominal) || nominal <= 10){
             return {error : "nominal harus bilangan bulat lebih dari 10"}
@@ -25,5 +26,5 @@ export const validasiDataTrx = (body) =>{
         }
     }
 
-// export default validasiDataTrx;
+export default validasiDataTrx;
 // ===========E_Validasi data Post dan Put
