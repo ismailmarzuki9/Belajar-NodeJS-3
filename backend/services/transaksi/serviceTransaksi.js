@@ -1,13 +1,15 @@
-import db from '../../db/db.js'; // karena terlalu banyak kita jadikan satu object
+// import db from '../../db/db.js'; // karena terlalu banyak kita jadikan satu object
 import AppError from '../../utils/AppError.js';
 import * as validasiTrx from '../../services/transaksi/validasiTransaksi.js';
+import * as transaksiRepository from '../../repositories/transaksiRepository.js'
 
 
 const selectAll_Trx = (data)  =>{
-    const select = db.selectTrx.all(data.user_uuid);
+    // const select = db.selectTrx.all(data.user_uuid);
+    const select = transaksiRepository.cariSemua(data.user_uuid);
     console.log(select);
     
-    if(select==[]){
+    if(!select){
         throw new AppError('Data kosong', 402)
     }
     
@@ -34,8 +36,9 @@ const selectAll_Trx = (data)  =>{
 }
 
 const getTransaksi_uuid = (data) =>{
-    const select = db.selectTrx_uuid.get(data.uuid_transaksi, data.uuid_user);
-    if (select==[]) {
+    // const select = db.selectTrx_uuid.get(data.uuid_transaksi, data.uuid_user);
+    const select = transaksiRepository.cariByUuid(data.uuid_transaksi, data.uuid_user);
+    if (!select) {
         throw new AppError("Data tidak ada", 404)
     }
     const result = select.map(({ uuid, type, nama_transaksi, nominal, keterangan})=>({
@@ -58,30 +61,28 @@ const postTransaksi = ({data_body, dataUser_uuid, uuid_Params }) => {
         ...data,
         user_uuid : dataUser_uuid
     }
-    const save = db.statementTrx_Post.run(Datapost);
+    // const save = db.statementTrx_Post.run(Datapost);
+    const save = transaksiRepository.simpan(Datapost);
     if (save.changes === 0) {
         throw new AppError("Tidak bisa di Save", 500);
     }
     return Datapost;
 }
 
-const putTransaksi_uuidTrx = (data_body, dataUser_uuid, uuid_Params)=>{
-    console.log('isi body dari put',data_body.data_body);
-    console.log('isi dataUser_uuid dari put',data_body.dataUser_uuid);
-    console.log('isi uuid_Params dari put',data_body.uuid_Params);
-    
+const putTransaksi_uuidTrx = ({data_body, dataUser_uuid, uuid_Params})=>{
     const { error, data } = validasiTrx.validasiDataTrx(data_body)
     if (error) {
         throw new AppError(error,400)
     }
     const Dataput ={
-        uuid : data_body.uuid_Params,
-        user_uuid : data_body.dataUser_uuid,
+        uuid : uuid_Params,
+        user_uuid : dataUser_uuid,
         ...data
     }
     console.log('data yangakan di save', Dataput);
     
-    const save = db.updateTrx_uuid.run(Dataput);
+    // const save = db.updateTrx_uuid.run(Dataput);
+    const save = transaksiRepository.ubah(Dataput);
     console.log('hasil edit',save);
 
     if (save.changes === 0) {
@@ -95,7 +96,8 @@ const putTransaksi_uuidTrx = (data_body, dataUser_uuid, uuid_Params)=>{
     
 }
 const deleteTransaksi_uuid =  (uuid_Params, dataUser_uuid)=>{
-    const delete_trx = db.deleteTrx.run(uuid_Params, dataUser_uuid);
+    // const delete_trx = db.deleteTrx.run(uuid_Params, dataUser_uuid);
+    const delete_trx = transaksiRepository.hapus(uuid_Params, dataUser_uuid);
     if (delete_trx.changes === 0) {
         throw new AppError('Data yang di hapus tidak ada', 404);
     }

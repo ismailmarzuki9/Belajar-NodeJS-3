@@ -1,12 +1,16 @@
 const daftarTrx = document.querySelector('#daftarTrx');
 const pesanTrx = document.querySelector('#pesanTrx');
+import { fetchAuth } from './services/auth/auth.js';
 // import tampilkanCatatan from './main.js';
 
 let uuidEdit = null;
 
-const getTransaksi = async () => {
+export const getTransaksi = async () => {
     try {
-        const response = await fetch('/api/transaksi/');
+        // const response = await fetch('/api/transaksi/');
+        console.log(fetchAuth.config);
+        
+        const response = await fetchAuth('/api/transaksi/');
         if (!response.ok) {
             throw new Error (`Data Kosong ${response.status}`);
         }
@@ -18,7 +22,7 @@ const getTransaksi = async () => {
     }
 
 }
-getTransaksi();
+// getTransaksi();
 // tampilkan daftar data transaksi 
 const tampilkanTransaksi = (data) => {
     daftarTrx.replaceChildren();
@@ -94,13 +98,14 @@ const AddTransaksi = async (data) => {
         const dataPost = JSON.stringify(dataBody);
         console.log("data yg di post",dataPost);
         
-        const response = await fetch('/api/transaksi/',{
+        const response = await fetchAuth('/api/transaksi/',{
             method : 'POST',
             headers :{
                 'Content-Type': 'application/json'
             },
             body : dataPost
         })
+
         if (!response.ok) {
             const errorBody = await response.json();
             throw new Error(errorBody.message);
@@ -129,7 +134,10 @@ daftarTrx.addEventListener("click", function(event){
 })
 const hapusTransaksi = async (uuid) => {
     try {
-        const response = await fetch(`/api/transaksi/${uuid}`,{
+        // const response = await fetch(`/api/transaksi/${uuid}`,{
+        //     method : 'DELETE',
+        // })
+        const response = await fetchAuth(`/api/transaksi/${uuid}`,{
             method : 'DELETE',
         })
         if(!response.ok){
@@ -162,7 +170,7 @@ const editTransaksi= async (data)=>{
                 nominal: Number(data.nominal),
                 keterangan: data.keterangan
             }; 
-        const putData = await fetch(`/api/transaksi/${uuidEdit}`,{
+        const putData = await fetchAuth(`/api/transaksi/${uuidEdit}`,{
             method : 'PUT',
             headers : {
                 'Content-Type': 'application/json'

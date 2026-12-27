@@ -47,6 +47,10 @@ cara export dan inport di ES6Module
     cara menggunakan :
         database.db;
         database.selectTrx.all();
+		
+Di file asal	                        Cara import
+export const fetchAuth = ...	:::>>> import { fetchAuth } from './auth.js'
+export default fetchAuth	    :::>>> import fetchAuth from './auth.js'
 
 
 better-sqlite3                                  node:sqlite

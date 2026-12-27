@@ -69,7 +69,7 @@ export const putTransaksi_uuidTrx = async (req, res, next) =>{
         console.log('di cotroller put data :',dataUser_uuid);
         console.log('di cotroller put data :', uuid_Params);
         
-        const result = await serviceTransaksi.putTransaksi_uuidTrx({
+        const result = await serviceTransaksi.putTransaksi_uuidTrx({ // hpus tanda {} agar di kirm dalam objct terpisah atau tetap gunkan {} namun di service di gunakan juga
             data_body,
             dataUser_uuid,
             uuid_Params
