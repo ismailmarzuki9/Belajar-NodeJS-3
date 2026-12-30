@@ -203,112 +203,38 @@ const statementTrx_Post = db.prepare(`
 
 db.prepare('SELECT 1 AS tes').get();
 
-// const ringkasanTrx = db.prepare(`SELECT
-//                                         COALESCE(
-//                                             SUM(CASE
-//                                                 WHEN type = 'debit' THEN nominal
-//                                                 ELSE 0
-//                                             END), 0
-//                                         ) AS pemasukan,
+const ringkasanTrx = db.prepare(`SELECT
+                                        COALESCE(
+                                            SUM(CASE
+                                                WHEN type = 'debit' THEN nominal
+                                                ELSE 0
+                                            END), 0
+                                        ) AS pemasukan,
 
-//                                         COALESCE(
-//                                             SUM(CASE
-//                                                 WHEN type = 'kredit' THEN nominal
-//                                                 ELSE 0
-//                                             END), 0
-//                                         ) AS pengeluaran,
+                                        COALESCE(
+                                            SUM(CASE
+                                                WHEN type = 'kredit' THEN nominal
+                                                ELSE 0
+                                            END), 0
+                                        ) AS pengeluaran,
 
-//                                         COALESCE(
-//                                             SUM(CASE
-//                                                 WHEN type = 'debit' THEN nominal
-//                                                 WHEN type = 'kredit' THEN -nominal
-//                                                 ELSE 0
-//                                             END), 0
-//                                         ) AS saldo
+                                        COALESCE(
+                                            SUM(CASE
+                                                WHEN type = 'debit' THEN nominal
+                                                WHEN type = 'kredit' THEN -nominal
+                                                ELSE 0
+                                            END), 0
+                                        ) AS saldo
 
-//                                     FROM transaksi
+                                    FROM transaksi
 
-//                                     WHERE user_uuid =  @user_uuid
-//                                     AND (
-//                                         @bulan IS Null
-//                                         OR strftime('%Y-%m', created_at) = @bulan
-//                                         )
-//                                 `
-//                                 )
-const ringkasanTrx = db.prepare(`
-    SELECT
-        COALESCE(
-            SUM(CASE
-                WHEN type = 'debit' THEN nominal
-                ELSE 0
-            END), 0
-        ) AS pemasukan,
-
-        COALESCE(
-            SUM(CASE
-                WHEN type = 'kredit' THEN nominal
-                ELSE 0
-            END), 0
-        ) AS pengeluaran,
-
-        COALESCE(
-            SUM(CASE
-                WHEN type = 'debit' THEN nominal
-                WHEN type = 'kredit' THEN -nominal
-                ELSE 0
-            END), 0
-        ) AS saldo
-
-    FROM transaksi
-
-    WHERE user_uuid = @user_uuid
-    AND (
-        @bulan IS NULL
-        OR strftime('%Y-%m', created_at) = @bulan
-    )
-`);
-// testting =============================
-
-
-const cek = db.prepare(`
-    SELECT
-        COUNT(*) AS total_transaksi,
-        MIN(created_at) AS created_at,
-        MAX(created_at) AS created_at
-    FROM transaksi
-    WHERE user_uuid = @user_uuid
-`).get({
-    user_uuid: 'edd0f4c7-ebcc-400a-8ae2-c31140d9ba6a'
-});
-
-console.log('CEK DATABASE:', cek);
-
-const databaseAktif = db.prepare(`
-    PRAGMA database_list
-`).all();
-
-console.log('DATABASE AKTIF:', databaseAktif);
-
-const semuaTrx = db.prepare(`
-    SELECT
-        user_uuid,
-        type,
-        nominal,
-        created_at
-    FROM transaksi
-    LIMIT 10
-`).all();
-
-console.log('DATA TRANSAKSI:', semuaTrx);
-
-const total = db.prepare(`
-    SELECT COUNT(*) AS total
-    FROM transaksi
-`).get();
-
-console.log('TOTAL TRANSAKSI:', total);
-
-// ===== penutup testing 
+                                    WHERE user_uuid =  @user_uuid
+                                    AND (
+                                        @bulan IS NULL
+                                        OR strftime('%Y-%m', created_at) = @bulan
+                                        )
+                                `
+                                )
 // db.close();
 
 // export default{ db, selectTrx }; // Kalau ingin mengekspor object database,

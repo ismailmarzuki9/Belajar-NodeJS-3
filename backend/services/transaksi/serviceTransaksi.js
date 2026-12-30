@@ -106,4 +106,28 @@ const deleteTransaksi_uuid =  (uuid_Params, dataUser_uuid)=>{
     return true;
 }
 
-export default { selectAll_Trx, getTransaksi_uuid, postTransaksi, putTransaksi_uuidTrx, deleteTransaksi_uuid }
+const getRingkasan = ( {user_uuid, bulan } ) => {
+    console.log('user_uuid di service ::', user_uuid);
+    console.log('bulan     di service ::', bulan);
+    
+    // Validasi format bulan YYYY-MM
+    const regexBulan = /^\d{4}-(0[1-9]|1[0-2])$/
+    console.log("isi rageBulan run function test diservice  :", regexBulan.test(bulan));
+
+    if (bulan != undefined) {
+        if (typeof bulan != 'string' || !regexBulan.test(bulan)) {
+             throw new AppError(
+                "Format bulan tidak valid. Gunakan YYYY-MM, contoh: 2026-12",
+                400
+            );
+        }
+    }
+    bulan = bulan ?? null;
+
+    const result = transaksiRepository.ringkasan(user_uuid, bulan);
+    if (!result) {
+        throw new AppError("Data yang di cari tidak ada", 404);     
+    }
+    return result;
+}
+export default { selectAll_Trx, getTransaksi_uuid, postTransaksi, putTransaksi_uuidTrx, deleteTransaksi_uuid, getRingkasan }

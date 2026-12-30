@@ -69,7 +69,7 @@ export const putTransaksi_uuidTrx = async (req, res, next) =>{
         console.log('di cotroller put data :',dataUser_uuid);
         console.log('di cotroller put data :', uuid_Params);
         
-        const result = await serviceTransaksi.putTransaksi_uuidTrx({ // hpus tanda {} agar di kirm dalam objct terpisah atau tetap gunkan {} namun di service di gunakan juga
+        const result = await serviceTransaksi.putTransaksi_uuidTrx({ // hapus tanda {} agar di kirm dalam  satu objct atau tetap gunkan {} namun di service di gunakan juga agar sama-sama di kirim dalam object yang terpisah
             data_body,
             dataUser_uuid,
             uuid_Params
@@ -99,6 +99,27 @@ export const deleteTransaksi_uuid = async (req, res, next) =>{
             data: result
         })
         
+    } catch (error) {
+        next(error)
+    }
+}
+
+export const getRingkasan = async (req, res, next) => {
+    try {
+        const user_uuid = req.user.uuid;
+        const { bulan } = req.query; // selaian menggunkan params untuk mendapatkaan bulan dari URL kita juga bisa menggunkan req.query 
+        const result = await serviceTransaksi.getRingkasan({
+            user_uuid,
+            bulan
+        })
+        console.log('hasil di contrroler>>', result);
+        
+        return res.status(200).json({
+            status: 'success',
+            code: 200,
+            data: result
+        })
+
     } catch (error) {
         next(error)
     }

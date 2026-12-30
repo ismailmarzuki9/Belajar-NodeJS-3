@@ -14,7 +14,7 @@ export const registerUser = async (data) => {
     // 2. Cek username sudah digunakan dan melebihi 8 karakter
     const cekNama = valid.valid_namaUser(nama_user);
                 console.log("nama terverifikasi : ",cekNama);
-    if (cekNama) {
+    if (!cekNama) {
         throw new AppError('Nama user sudah digunakan', 409);
     }
 

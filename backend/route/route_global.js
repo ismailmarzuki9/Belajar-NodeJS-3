@@ -9,12 +9,12 @@ const router = express.Router();
 
 //auth router
 router.get('/', authMiddleware, auth_controller.showReqister);
-router.post('/api/register/', authMiddleware, auth_controller.postReqister);
+router.post('/api/register/', auth_controller.postReqister);
 router.post('/api/login/', auth_controller.postLogin);
 
 // transaksi roter
 router.get('/api/transaksi/', authMiddleware, transaksi_controller.getTransaksi)
-// router.get('/api/transaksi/ringkasan', authMiddleware, getRingkasan);
+router.get('/api/transaksi/ringkasan', authMiddleware, transaksi_controller.getRingkasan);
 router.get('/api/transaksi/:uuid_transaksi', authMiddleware, transaksi_controller.getTransaksi_uuid)
 router.post('/api/transaksi/',authMiddleware, transaksi_controller.postTransaksi )
 router.put('/api/transaksi/:uuid_trx', authMiddleware, transaksi_controller.putTransaksi_uuidTrx)
