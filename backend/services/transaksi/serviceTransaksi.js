@@ -114,7 +114,7 @@ const getRingkasan = ( {user_uuid, bulan } ) => {
     const regexBulan = /^\d{4}-(0[1-9]|1[0-2])$/
     console.log("isi rageBulan run function test diservice  :", regexBulan.test(bulan));
 
-    if (bulan != undefined) {
+    if ( bulan = '' || bulan != undefined) {
         if (typeof bulan != 'string' || !regexBulan.test(bulan)) {
              throw new AppError(
                 "Format bulan tidak valid. Gunakan YYYY-MM, contoh: 2026-12",
@@ -123,7 +123,7 @@ const getRingkasan = ( {user_uuid, bulan } ) => {
         }
     }
     bulan = bulan ?? null;
-
+    // http://localhost:8000/api/transaksi/ringkasan?bulan=2026-12
     const result = transaksiRepository.ringkasan(user_uuid, bulan);
     if (!result) {
         throw new AppError("Data yang di cari tidak ada", 404);     
